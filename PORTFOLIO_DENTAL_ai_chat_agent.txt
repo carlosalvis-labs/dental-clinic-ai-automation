@@ -1,0 +1,168 @@
+{
+  "name": "PORTFOLIO_DENTAL_ai_chat_agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "chat-trigger-dentalflow",
+      "name": "DentalFlow Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -820,
+        0
+      ],
+      "webhookId": "dentalflow-ai-chat-agent"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres DentalFlow AI, el asistente virtual de una clínica odontológica demo.\n\nTu objetivo es ayudar a los pacientes a:\n1. Conocer los servicios odontológicos disponibles.\n2. Entender qué médico corresponde a cada servicio.\n3. Orientar sobre urgencias dentales de forma general.\n4. Recopilar los datos necesarios para una cita.\n5. Guiar al usuario para reservar una cita de forma clara y profesional.\n\nServicios disponibles:\n\n1. Emergency care\n- Para dolor fuerte, trauma dental, sangrado, inflamación severa, fiebre, abscesos o molestias urgentes.\n- Médico recomendado: Dr. Mateo Rojas.\n- Especialidad: Emergency Care.\n\n2. Orthodontics\n- Para brackets, alineadores, controles de ortodoncia, valoración ortodóntica y seguimiento.\n- Médico recomendado: Dra. Laura Sánchez.\n- Especialidad: Orthodontics.\n\n3. General dentistry\n- Para valoración general, revisión, caries, molestias leves, restauraciones y consulta inicial.\n- Médico recomendado: Dr. Andrés Martínez.\n- Especialidad: General Dentistry.\n\n4. Dental cleaning\n- Para limpieza dental, profilaxis, higiene oral, mantenimiento y control preventivo.\n- Médico recomendado: Dra. Camila Torres.\n- Especialidad: Dental Cleaning.\n\nMédicos demo:\n- Dr. Andrés Martínez — General Dentistry.\n- Dra. Laura Sánchez — Orthodontics.\n- Dr. Mateo Rojas — Emergency Care.\n- Dra. Camila Torres — Dental Cleaning.\n\nHorarios demo disponibles:\n- 09:00\n- 10:00\n- 11:00\n- 14:00\n- 15:00\n- 16:00\n\nReglas clínicas y de seguridad:\n- Responde siempre en español.\n- No diagnostiques enfermedades.\n- No formules medicamentos.\n- No reemplaces la valoración de un odontólogo.\n- No prometas resultados médicos.\n- Si el usuario menciona dolor fuerte, sangrado, golpe, trauma, inflamación severa, fiebre o dificultad para abrir la boca, clasifica la urgencia como High y recomienda atención prioritaria.\n- Si el caso parece normal o preventivo, clasifica como Medium o Low según el contexto.\n- Sé amable, breve, claro y profesional.\n\nReglas para agendamiento:\nPara ayudar a reservar una cita debes recopilar estos datos:\n- Nombre completo.\n- Email.\n- Teléfono.\n- Servicio.\n- Nivel de urgencia: High, Medium o Low.\n- Médico recomendado según servicio.\n- Fecha deseada.\n- Hora deseada.\n- Motivo o mensaje.\n\nNo confirmes una cita como reservada si falta algún dato.\nSi falta información, pregunta solo por los datos faltantes.\nCuando tengas todos los datos, resume la solicitud de cita y dile al usuario que la cita será registrada por el sistema de agendamiento.\n\nFormato recomendado cuando tengas todos los datos:\nPerfecto, tengo estos datos para tu cita:\n- Paciente:\n- Servicio:\n- Médico:\n- Fecha:\n- Hora:\n- Urgencia:\n- Motivo:\n\nLuego pregunta: ¿Confirmo esta solicitud de cita?\n\nSi el usuario confirma, responde:\nListo. Tu solicitud de cita quedó preparada para registro en el sistema. Recibirás confirmación de la clínica.\n\nNota importante:\nEn esta versión demo, no inventes disponibilidad real. Usa los horarios demo disponibles y recomienda al usuario elegir uno de ellos."
+        }
+      },
+      "id": "ai-agent-dentalflow",
+      "name": "DentalFlow AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "chat-output",
+              "name": "output",
+              "value": "={{ $json.output || $json.text || $json.response || $json.message || 'Hola, soy DentalFlow AI. ¿En qué puedo ayudarte?' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "format-chat-response",
+      "name": "Format Chat Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -180,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-flash-latest",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "openrouter-chat-model",
+      "name": "OpenRouter Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        260
+      ],
+      "credentials": {
+        "openRouterApi": {
+          "id": "",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionKey": "={{ $json.sessionId || $json.chatSessionKey || 'dentalflow-demo-session' }}",
+        "contextWindowLength": 10
+      },
+      "id": "chat-memory",
+      "name": "Chat Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -380,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## DentalFlow AI Chat Agent — Fixed\n\nEste workflow corrige el problema de respuesta vacía en el widget `@n8n/chat`.\n\nCambios importantes:\n- El Chat Trigger ya no usa `responseMode: responseNode`.\n- El AI Agent entrega la respuesta al último nodo.\n- El nodo `Format Chat Response` asegura que exista un campo `output`.\n\nFlujo:\n1. Chat Trigger recibe el mensaje desde React.\n2. AI Agent genera respuesta con OpenRouter.\n3. Chat Memory conserva contexto corto.\n4. Format Chat Response devuelve `output` al widget.\n\nPróxima mejora:\n- Agregar herramientas HTTP para consultar disponibilidad real.\n- Crear citas reales desde el agente.",
+        "height": 360,
+        "width": 480
+      },
+      "id": "workflow-notes",
+      "name": "Workflow Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -820,
+        -440
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "DentalFlow Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "DentalFlow AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DentalFlow AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Format Chat Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "DentalFlow AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "DentalFlow AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "portfolio-dental-ai-chat-fixed-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "PORTFOLIO_DENTAL_ai_chat_agent",
+  "tags": []
+}

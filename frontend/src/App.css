@@ -1,0 +1,187 @@
+.dashboard-light {
+  color: #0f172a;
+}
+
+.dashboard-light .text-white {
+  color: #0f172a !important;
+}
+
+.dashboard-light .text-slate-200,
+.dashboard-light .text-slate-300 {
+  color: #334155 !important;
+}
+
+.dashboard-light .text-slate-400,
+.dashboard-light .text-slate-500 {
+  color: #64748b !important;
+}
+
+.dashboard-light [class*="border-white"] {
+  border-color: rgb(15 23 42 / 12%) !important;
+}
+
+.dashboard-light [class*="bg-slate-950"] {
+  background-color: rgb(248 250 252 / 82%) !important;
+}
+
+.dashboard-light [class*="bg-white/5"],
+.dashboard-light [class*="bg-white/10"] {
+  background-color: rgb(255 255 255 / 72%) !important;
+}
+
+.dashboard-light .doctor-glass-card {
+  background: linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(236 254 255 / 76%), rgb(245 243 255 / 82%));
+  box-shadow: 0 28px 70px -35px rgb(8 145 178 / 45%), inset 0 1px 0 rgb(255 255 255 / 90%);
+}
+
+.dashboard-theme-header .text-white {
+  color: white !important;
+}
+
+.dashboard-theme-header .text-slate-300,
+.dashboard-theme-header .text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-light .patients-modal-backdrop {
+  background-color: rgb(15 23 42 / 60%) !important;
+}
+
+.landing-light {
+  color: #0f172a;
+}
+
+.landing-light .text-white {
+  color: #0f172a !important;
+}
+
+.landing-light .text-slate-200,
+.landing-light .text-slate-300 {
+  color: #334155 !important;
+}
+
+.landing-light .text-slate-400,
+.landing-light .text-slate-500,
+.landing-light .text-slate-600 {
+  color: #64748b !important;
+}
+
+.landing-light [class*="border-white"] {
+  border-color: rgb(15 23 42 / 12%) !important;
+}
+
+.landing-light [class*="bg-slate-950"],
+.landing-light [class*="bg-slate-900"] {
+  background-color: rgb(248 250 252 / 88%) !important;
+}
+
+.landing-light [class*="bg-white/5"],
+.landing-light [class*="bg-white/10"] {
+  background-color: rgb(255 255 255 / 76%) !important;
+}
+
+.landing-light input,
+.landing-light select,
+.landing-light textarea {
+  color: #0f172a;
+  color-scheme: light;
+}
+
+.landing-theme-header,
+.landing-theme-header .text-white {
+  color: white !important;
+}
+
+.landing-theme-header .text-slate-200,
+.landing-theme-header .text-slate-300 {
+  color: #e2e8f0 !important;
+}
+
+.landing-theme-header [class*="border-white"] {
+  border-color: rgb(255 255 255 / 20%) !important;
+}
+
+.landing-theme-header [class*="bg-white/10"] {
+  background-color: rgb(255 255 255 / 10%) !important;
+}
+
+.landing-light .map-theme-label {
+  background-color: rgb(15 23 42 / 82%) !important;
+  border-color: rgb(255 255 255 / 20%) !important;
+  color: white !important;
+}
+
+.landing-light .map-theme-label .text-slate-300 {
+  color: #cbd5e1 !important;
+}
+
+.landing-light .landing-footer,
+.landing-light .landing-footer [class*="bg-slate-950"] {
+  background-color: #020617 !important;
+}
+
+.landing-light .landing-footer .text-white {
+  color: white !important;
+}
+
+.landing-light .landing-footer .text-slate-400,
+.landing-light .landing-footer .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.landing-light .landing-footer [class*="border-white"] {
+  border-color: rgb(255 255 255 / 10%) !important;
+}
+
+/* DentalFlow palette for the dynamically loaded @n8n/chat widget. */
+#n8n-chat {
+  --chat--color-primary: #22d3ee;
+  --chat--color-primary-shade-50: #06b6d4;
+  --chat--color-primary-shade-100: #0891b2;
+  --chat--color-secondary: #8b5cf6;
+  --chat--color-secondary-shade-50: #7c3aed;
+  --chat--color-white: #ffffff;
+  --chat--color-light: #f8fafc;
+  --chat--color-light-shade-50: #f1f5f9;
+  --chat--color-light-shade-100: #e2e8f0;
+  --chat--color-medium: #94a3b8;
+  --chat--color-dark: #020617;
+  --chat--color-disabled: #64748b;
+  --chat--color-typing: #475569;
+  --chat--header--background: linear-gradient(135deg, #020617 0%, #0f172a 58%, #2e1065 100%);
+  --chat--header--color: #f8fafc;
+  --chat--message--bot--background: #ffffff;
+  --chat--message--bot--color: #0f172a;
+  --chat--message--user--background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+  --chat--message--user--color: #ffffff;
+  --chat--toggle--background: #22d3ee;
+  --chat--toggle--hover--background: #8b5cf6;
+  --chat--toggle--active--background: #7c3aed;
+  --chat--toggle--color: #020617;
+  --chat--window--width: 400px;
+  --chat--window--height: 620px;
+  --chat--border-radius: 1rem;
+  --chat--message--border-radius: 1rem;
+}
+
+#n8n-chat .chat-window {
+  border: 1px solid rgb(255 255 255 / 14%);
+  box-shadow: 0 30px 90px -20px rgb(6 182 212 / 45%);
+  overflow: hidden;
+}
+
+#n8n-chat .chat-header {
+  background: linear-gradient(135deg, #020617 0%, #0f172a 58%, #2e1065 100%);
+}
+
+#n8n-chat .chat-message-from-user {
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+  color: white;
+}
+
+@media (max-width: 640px) {
+  #n8n-chat {
+    --chat--window--width: calc(100vw - 24px);
+    --chat--window--height: min(76vh, 620px);
+  }
+}

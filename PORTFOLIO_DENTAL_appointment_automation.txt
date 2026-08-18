@@ -1,0 +1,486 @@
+{
+  "name": "PORTFOLIO_DENTAL_appointment_automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-dental-appointment",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-portfolio-dental-appointment",
+      "name": "Webhook - Appointment Created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-980, 0],
+      "webhookId": "portfolio-dental-appointment"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "event",
+              "name": "event",
+              "value": "={{ $json.event }}",
+              "type": "string"
+            },
+            {
+              "id": "source",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "environment",
+              "name": "environment",
+              "value": "={{ $json.environment }}",
+              "type": "string"
+            },
+            {
+              "id": "appointment_id",
+              "name": "appointment_id",
+              "value": "={{ $json.appointment.id }}",
+              "type": "number"
+            },
+            {
+              "id": "full_name",
+              "name": "full_name",
+              "value": "={{ $json.appointment.full_name }}",
+              "type": "string"
+            },
+            {
+              "id": "email",
+              "name": "email",
+              "value": "={{ $json.appointment.email }}",
+              "type": "string"
+            },
+            {
+              "id": "phone",
+              "name": "phone",
+              "value": "={{ $json.appointment.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "service",
+              "name": "service",
+              "value": "={{ $json.appointment.service }}",
+              "type": "string"
+            },
+            {
+              "id": "urgency",
+              "name": "urgency",
+              "value": "={{ $json.appointment.urgency }}",
+              "type": "string"
+            },
+            {
+              "id": "message",
+              "name": "message",
+              "value": "={{ $json.appointment.message }}",
+              "type": "string"
+            },
+            {
+              "id": "status",
+              "name": "status",
+              "value": "={{ $json.appointment.status }}",
+              "type": "string"
+            },
+            {
+              "id": "ai_classification",
+              "name": "ai_classification",
+              "value": "={{ $json.appointment.ai_classification }}",
+              "type": "string"
+            },
+            {
+              "id": "appointment_date",
+              "name": "appointment_date",
+              "value": "={{ $json.appointment.appointment_date }}",
+              "type": "string"
+            },
+            {
+              "id": "appointment_time",
+              "name": "appointment_time",
+              "value": "={{ $json.appointment.appointment_time }}",
+              "type": "string"
+            },
+            {
+              "id": "created_at",
+              "name": "created_at",
+              "value": "={{ $json.appointment.created_at }}",
+              "type": "string"
+            },
+            {
+              "id": "doctor_id",
+              "name": "doctor_id",
+              "value": "={{ $json.appointment.doctor_id }}",
+              "type": "number"
+            },
+            {
+              "id": "doctor_name",
+              "name": "doctor_name",
+              "value": "={{ $json.doctor ? $json.doctor.full_name : 'Unassigned' }}",
+              "type": "string"
+            },
+            {
+              "id": "doctor_specialty",
+              "name": "doctor_specialty",
+              "value": "={{ $json.doctor ? $json.doctor.specialty : 'Unassigned' }}",
+              "type": "string"
+            },
+            {
+              "id": "doctor_email",
+              "name": "doctor_email",
+              "value": "={{ $json.doctor ? $json.doctor.email : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "recommended_action",
+              "name": "recommended_action",
+              "value": "={{ $json.automation_context.recommended_action }}",
+              "type": "string"
+            },
+            {
+              "id": "priority",
+              "name": "priority",
+              "value": "={{ $json.automation_context.priority }}",
+              "type": "string"
+            },
+            {
+              "id": "requires_human_review",
+              "name": "requires_human_review",
+              "value": "={{ $json.automation_context.requires_human_review }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "normalize-appointment-payload",
+      "name": "Normalize Appointment Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-720, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "priority-is-high",
+              "leftValue": "={{ $json.priority }}",
+              "rightValue": "high",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-priority",
+      "name": "Is High Priority?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-460, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow_status",
+              "name": "workflow_status",
+              "value": "urgent_case_detected",
+              "type": "string"
+            },
+            {
+              "id": "internal_note",
+              "name": "internal_note",
+              "value": "Urgent dental request. Immediate clinic follow-up recommended.",
+              "type": "string"
+            },
+            {
+              "id": "notification_type",
+              "name": "notification_type",
+              "value": "urgent",
+              "type": "string"
+            },
+            {
+              "id": "clinic_action",
+              "name": "clinic_action",
+              "value": "Call patient and confirm urgent appointment with assigned doctor.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "urgent-case-routing",
+      "name": "Urgent Case Routing",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-180, -180]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "has-date",
+              "leftValue": "={{ $json.appointment_date }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "has-time",
+              "leftValue": "={{ $json.appointment_time }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "has-doctor",
+              "leftValue": "={{ $json.doctor_name }}",
+              "rightValue": "Unassigned",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-scheduled-appointment",
+      "name": "Has Doctor and Schedule?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-180, 120]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow_status",
+              "name": "workflow_status",
+              "value": "scheduled_appointment_ready",
+              "type": "string"
+            },
+            {
+              "id": "internal_note",
+              "name": "internal_note",
+              "value": "Appointment assigned to doctor and scheduled in the clinic calendar flow.",
+              "type": "string"
+            },
+            {
+              "id": "notification_type",
+              "name": "notification_type",
+              "value": "scheduled",
+              "type": "string"
+            },
+            {
+              "id": "clinic_action",
+              "name": "clinic_action",
+              "value": "Review appointment details and confirm availability with patient.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "scheduled-case-routing",
+      "name": "Scheduled Appointment Routing",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [100, 40]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow_status",
+              "name": "workflow_status",
+              "value": "standard_case_detected",
+              "type": "string"
+            },
+            {
+              "id": "internal_note",
+              "name": "internal_note",
+              "value": "Standard appointment request. Follow normal scheduling workflow.",
+              "type": "string"
+            },
+            {
+              "id": "notification_type",
+              "name": "notification_type",
+              "value": "standard",
+              "type": "string"
+            },
+            {
+              "id": "clinic_action",
+              "name": "clinic_action",
+              "value": "Review request and assign schedule if needed.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "standard-case-routing",
+      "name": "Standard Case Routing",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [100, 240]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\n  success: true,\n  message: 'Appointment automation workflow received the request successfully.',\n  workflow: 'PORTFOLIO_DENTAL_appointment_automation',\n  appointment_id: $json.appointment_id,\n  patient: $json.full_name,\n  doctor: $json.doctor_name,\n  specialty: $json.doctor_specialty,\n  appointment_date: $json.appointment_date,\n  appointment_time: $json.appointment_time,\n  priority: $json.priority,\n  workflow_status: $json.workflow_status,\n  notification_type: $json.notification_type,\n  recommended_action: $json.recommended_action,\n  clinic_action: $json.clinic_action,\n  requires_human_review: $json.requires_human_review\n} }}",
+        "options": {}
+      },
+      "id": "respond-to-backend",
+      "name": "Respond to Backend",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [420, 40]
+    },
+    {
+      "parameters": {
+        "content": "## Portfolio Dental Automation v2\n\nThis workflow receives appointment requests from the FastAPI backend with doctor and schedule data.\n\nFlow:\n1. Webhook receives `appointment.created`\n2. Payload is normalized\n3. Priority is evaluated\n4. Urgent cases are routed immediately\n5. Scheduled appointments are identified\n6. Backend receives a safe JSON response\n\nNew fields supported:\n- doctor_id\n- doctor_name\n- doctor_specialty\n- appointment_date\n- appointment_time\n\nNext steps:\n- Add Google Sheets appointment log\n- Add Gmail notification to clinic\n- Add AI summary node\n- Add daily schedule reporting",
+        "height": 360,
+        "width": 460
+      },
+      "id": "workflow-notes",
+      "name": "Workflow Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-980, -480]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook - Appointment Created": {
+      "main": [
+        [
+          {
+            "node": "Normalize Appointment Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Appointment Payload": {
+      "main": [
+        [
+          {
+            "node": "Is High Priority?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is High Priority?": {
+      "main": [
+        [
+          {
+            "node": "Urgent Case Routing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Has Doctor and Schedule?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Urgent Case Routing": {
+      "main": [
+        [
+          {
+            "node": "Respond to Backend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Doctor and Schedule?": {
+      "main": [
+        [
+          {
+            "node": "Scheduled Appointment Routing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Standard Case Routing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled Appointment Routing": {
+      "main": [
+        [
+          {
+            "node": "Respond to Backend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Standard Case Routing": {
+      "main": [
+        [
+          {
+            "node": "Respond to Backend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "portfolio-dental-v2",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "PORTFOLIO_DENTAL_appointment_automation",
+  "tags": []
+}
